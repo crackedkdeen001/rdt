@@ -51,27 +51,23 @@ void starttimer(int AorB, float increment);
 void stoptimer(int AorB);
 
 // Global Variables
-int ack_num = 0;
-int seq_num = 0;
+int sender_acknum = 0, receiver_acknum = 0;
+int sender_seqnum = 0, receiver_seqnum = 0;
+
+
 int sender_checksum;
 
-void change_seq_num(){
-    if (seq_num == 0) {
-        seq_num = 1;
-    }
-    else{
-        seq_num = 0;
-    }
+// for retransmission in case of a timeout
+pkt retransmitted_pkt;
+
+int change_seqnum(int seqnum){
+    return seqnum ^= 1;
 }
 
-void change_ack_num(){
-    if (ack_num == 0) {
-        ack_num = 1;
-    }
-    else{
-        ack_num = 0;
-    }
+int change_acknum(int acknum){
+    return acknum ^= 1;
 }
+
 
 /* called from layer 5, passed the data to be sent to other side */
 void A_output(message)
@@ -79,41 +75,38 @@ void A_output(message)
 {
     // reset the checksum on each send
     sender_checksum = 0;
-    
-    sender_checksum = ack_num + seq_num;
+
+    sender_checksum = sender_acknum + sender_seqnum;
     for (int i; i < MESSAGE_LENGTH; i++){
         sender_checksum += (int) message.data[i];
     }
 
     pkt sendpacket = {
-        seq_num,
-        ack_num,
+        sender_seqnum,
+        sender_acknum,
         sender_checksum,
         message.data[20]
     };
-    
-    starttimer(A, 1);
-    tolayer3(A, sendpacket); 
+
+    printf("Sending packer to the receiver\n");
+    printf("Sent from A -- acknum: %d, seqnum: %d --\n", sender_acknum,sender_seqnum);
+    starttimer(A, 100);
+    tolayer3(A, sendpacket);
 }
 
 void B_output(message)  /* need be completed only for extra credit */
   struct msg message;
 {
-    // stoptt
-}
 
-/* called from layer 3, when a packet arrives for layer 4 */
-void A_input(packet)
-  struct pkt packet;
-{
-    
 }
-
 
 /* called when A's timer goes off */
 void A_timerinterrupt()
 {
 
+    // printf("timeout!!, resending packet\n");
+    // starttimer(A, 8);
+    // tolayer3(A, retransmitted_pkt);
 }
 
 /* the following routine will be called once (only) before any other */
@@ -123,13 +116,56 @@ void A_init()
 }
 
 
+
+/* called from layer 3, when a packet arrives for layer 4 */
+void A_input(packet)
+  struct pkt packet;
+{
+    if (packet.seqnum == sender_acknum) {
+        printf("packet received correctly\n");
+        printf("Received from B -- acknum: %d, seqnum: %d --\n", packet.acknum, packet.seqnum);
+        sender_acknum = change_seqnum(packet.seqnum);
+        sender_seqnum = packet.acknum;
+        stoptimer(A);
+    }
+}
+
 /* Note that with simplex transfer from a-to-B, there is no B_output() */
 
 /* called from layer 3, when a packet arrives for layer 4 at B*/
 void B_input(packet)
   struct pkt packet;
 {
-    
+//     int received_checksum = packet.seqnum + packet.acknum;
+//     for (int i = 0; i < MESSAGE_LENGTH; i++){
+//         received_checksum += packet.payload[i];
+//     }
+//
+//     if (received_checksum != packet.checksum)
+//         {
+//             printf("The packet is corrupted");
+//
+//
+//             tolayer3(B, )
+//
+//         }
+
+    printf("Successfully received the packet\n");
+    printf("Received from A -- acknum: %d, seqnum: %d --\n", packet.acknum, packet.seqnum);
+    tolayer5(B, packet.payload);
+
+    receiver_acknum = change_seqnum(packet.seqnum);
+    pkt ack_packet = {
+        receiver_seqnum,
+        receiver_acknum, // packets ack
+        packet.checksum,
+        packet.payload[20]
+    };
+
+    tolayer3(B, ack_packet);
+    printf("ACK sent to sender A\n");
+    printf("Sent from B -- acknum: %d, seqnum: %d --\n", ack_packet.acknum, ack_packet.seqnum);
+    receiver_seqnum = change_acknum(receiver_seqnum);
 }
 
 /* called when B's timer goes off */
