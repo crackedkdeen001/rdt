@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h> /* for malloc, free, srand, rand */
+#include <stdbool.h>
 
 /*******************************************************************
  ALTERNATING BIT AND GO-BACK-N NETWORK EMULATOR: VERSION 1.1  J.F.Kurose
@@ -53,12 +54,23 @@ void stoptimer(int AorB);
 // Global Variables
 int sender_acknum = 0, receiver_acknum = 0;
 int sender_seqnum = 0, receiver_seqnum = 0;
+int sender_checksum, receiver_checksum;
 
+pkt B_previously_received_packet = {
+    -1,
+    -1, 
+    -1
+};
 
-int sender_checksum;
+int messages_received = 0;
+bool waiting_for_ack = false;
 
 // for retransmission in case of a timeout
-pkt retransmitted_pkt;
+pkt A_last_sent_packet;
+
+bool compare_packets(pkt a_pkt, pkt b_pkt){
+    return (a_pkt.acknum == b_pkt.acknum) && (a_pkt.seqnum == b_pkt.seqnum) && (a_pkt.checksum == b_pkt.checksum);
+}
 
 int change_seqnum(int seqnum){
     return seqnum ^= 1;
@@ -73,6 +85,10 @@ int change_acknum(int acknum){
 void A_output(message)
   struct msg message;
 {
+    if (waiting_for_ack) {
+        printf("ACK from previously sent message not received, discarding message...\n");
+        return;
+    }
     // reset the checksum on each send
     sender_checksum = 0;
 
@@ -88,25 +104,29 @@ void A_output(message)
         message.data[20]
     };
 
-    printf("Sending packer to the receiver\n");
+    printf("Sending packet to the receiver\n");
     printf("Sent from A -- acknum: %d, seqnum: %d --\n", sender_acknum,sender_seqnum);
-    starttimer(A, 100);
+
+    printf("setting retransmitted packet to current packet\n");
+    A_last_sent_packet = sendpacket;
+    
+    starttimer(A, 10);
     tolayer3(A, sendpacket);
+    waiting_for_ack = true;
 }
 
 void B_output(message)  /* need be completed only for extra credit */
   struct msg message;
 {
-
 }
+
 
 /* called when A's timer goes off */
 void A_timerinterrupt()
 {
-
-    // printf("timeout!!, resending packet\n");
-    // starttimer(A, 8);
-    // tolayer3(A, retransmitted_pkt);
+    printf("timeout!!, resending packet with acknum: %d and seqnum: %d\n", A_last_sent_packet.acknum, A_last_sent_packet.seqnum);
+    starttimer(A, 10);
+    tolayer3(A, A_last_sent_packet);
 }
 
 /* the following routine will be called once (only) before any other */
@@ -121,13 +141,24 @@ void A_init()
 void A_input(packet)
   struct pkt packet;
 {
+    printf("expected seqnum (sender acknum): %d\n", sender_acknum);
+    printf("received seqnum: %d\n", packet.seqnum);
+    
     if (packet.seqnum == sender_acknum) {
         printf("packet received correctly\n");
         printf("Received from B -- acknum: %d, seqnum: %d --\n", packet.acknum, packet.seqnum);
         sender_acknum = change_seqnum(packet.seqnum);
         sender_seqnum = packet.acknum;
-        stoptimer(A);
+
+        messages_received += 1;
+        printf("messages received: %d\n", messages_received);
     }
+    else {
+        printf("Duplicate ACK seen, acknowledged without sending to upper layer\n");
+    }
+    
+    waiting_for_ack = false;
+    stoptimer(A);
 }
 
 /* Note that with simplex transfer from a-to-B, there is no B_output() */
@@ -136,31 +167,31 @@ void A_input(packet)
 void B_input(packet)
   struct pkt packet;
 {
-//     int received_checksum = packet.seqnum + packet.acknum;
-//     for (int i = 0; i < MESSAGE_LENGTH; i++){
-//         received_checksum += packet.payload[i];
-//     }
-//
-//     if (received_checksum != packet.checksum)
-//         {
-//             printf("The packet is corrupted");
-//
-//
-//             tolayer3(B, )
-//
-//         }
+    pkt ack_packet;
+    receiver_checksum = 0;
 
-    printf("Successfully received the packet\n");
-    printf("Received from A -- acknum: %d, seqnum: %d --\n", packet.acknum, packet.seqnum);
-    tolayer5(B, packet.payload);
+    // if packet is a duplicate, send the ACK packet without sending the message to the upper layer
+    if (compare_packets(packet, B_previously_received_packet)) {
+        printf("duplicate packet received, sending ack without sending to upper layer\n");
 
-    receiver_acknum = change_seqnum(packet.seqnum);
-    pkt ack_packet = {
-        receiver_seqnum,
-        receiver_acknum, // packets ack
-        packet.checksum,
-        packet.payload[20]
-    };
+        receiver_seqnum = B_previously_received_packet.acknum;
+        receiver_acknum = change_seqnum(B_previously_received_packet.seqnum);
+    }
+    else{
+        printf("Successfully received the packet\n");
+        printf("Received from A -- acknum: %d, seqnum: %d --\n", packet.acknum, packet.seqnum);
+        tolayer5(B, packet.payload);
+
+        receiver_acknum = change_seqnum(packet.seqnum);
+        receiver_seqnum = packet.acknum;
+
+    }
+    B_previously_received_packet = packet;
+    receiver_checksum = receiver_acknum + receiver_seqnum;
+    
+    ack_packet.checksum = receiver_checksum;
+    ack_packet.acknum = receiver_acknum;
+    ack_packet.seqnum = receiver_seqnum;
 
     tolayer3(B, ack_packet);
     printf("ACK sent to sender A\n");
