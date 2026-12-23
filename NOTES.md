@@ -22,5 +22,7 @@ The output is the sending data from the HTTP stack to the network layer so the m
 - Receiver times out sending an ACK back to the sender 
 
 
-## Current Implementation (13/12/2026)
-- Works well when the corruption rate and timeout is set to 0
+## How I handled Packet Loss
+- When a packet is first sent, a copy is made in the `A_last_sent_packet` variable before being sent to layer3, so if it timeouts without receiving an ACK, the `A_timerinterrupt` resends the packet and restarts the timer.
+- On the B side, a variable `B_previously_received_packet` stores the last packet received so it can check if it is a duplicate packet. If it is, B sends the ACK back to the A without sending it to it's upper layer.
+- The A then handles the duplicate ACK received from B by acknowledging it without doing anything.
