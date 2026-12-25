@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h> /* for malloc, free, srand, rand */
 #include <stdbool.h>
+#include <string.h>
 
 /*******************************************************************
  ALTERNATING BIT AND GO-BACK-N NETWORK EMULATOR: VERSION 1.1  J.F.Kurose
@@ -21,6 +22,8 @@
 #define MESSAGE_LENGTH 20
 #define A 0
 #define B 1
+
+float time = (float)0.000;
 
 /* a "msg" is the data unit passed from layer 5 (teachers code) to layer  */
 /* 4 (students' code).  It contains the data (characters) to be delivered */
@@ -50,15 +53,20 @@ void tolayer3(int AorB,pkt packet);
 void tolayer5(int calling_entity, char message[MESSAGE_LENGTH]);
 void starttimer(int AorB, float increment);
 void stoptimer(int AorB);
+int calculate_checksum(pkt packet);
+bool compare_packets(pkt a_pkt, pkt b_pkt);
+
 
 // Global Variables
 int sender_acknum = 0, receiver_acknum = 0;
 int sender_seqnum = 0, receiver_seqnum = 0;
 int sender_checksum, receiver_checksum;
+float timer_clock = 0.000;
+int increment = 30;
 
 pkt B_previously_received_packet = {
     -1,
-    -1, 
+    -1,
     -1
 };
 
@@ -70,6 +78,15 @@ pkt A_last_sent_packet;
 
 bool compare_packets(pkt a_pkt, pkt b_pkt){
     return (a_pkt.acknum == b_pkt.acknum) && (a_pkt.seqnum == b_pkt.seqnum) && (a_pkt.checksum == b_pkt.checksum);
+}
+
+int calculate_checksum(pkt packet) {
+    int checksum = packet.acknum + packet.seqnum;
+    for (int i = 0; i < 20; i++){
+        checksum += (int) packet.payload[i];
+    }
+    
+   return checksum; 
 }
 
 int change_seqnum(int seqnum){
@@ -86,14 +103,14 @@ void A_output(message)
   struct msg message;
 {
     if (waiting_for_ack) {
-        printf("ACK from previously sent message not received, discarding message...\n");
+        printf("    A_output: ACK from previously sent message not received, discarding message...\n");
         return;
     }
     // reset the checksum on each send
     sender_checksum = 0;
 
     sender_checksum = sender_acknum + sender_seqnum;
-    for (int i; i < MESSAGE_LENGTH; i++){
+    for (int i = 0; i < 20; i++){
         sender_checksum += (int) message.data[i];
     }
 
@@ -101,16 +118,19 @@ void A_output(message)
         sender_seqnum,
         sender_acknum,
         sender_checksum,
-        message.data[20]
     };
 
-    printf("Sending packet to the receiver\n");
-    printf("Sent from A -- acknum: %d, seqnum: %d --\n", sender_acknum,sender_seqnum);
+    // copy message data to send_packet payload
+    memcpy(&sendpacket.payload, &message.data, sizeof(message.data));
 
-    printf("setting retransmitted packet to current packet\n");
+    printf("    A_output: Sending packet to the receiver\n");
+    printf("    A_output: Sent from A -- acknum: %d, seqnum: %d --\n", sender_acknum,sender_seqnum);
+
+    printf("    A_output: setting retransmitted packet to current packet\n");
     A_last_sent_packet = sendpacket;
-    
-    starttimer(A, 10);
+
+    starttimer(A, increment);
+    timer_clock = time;
     tolayer3(A, sendpacket);
     waiting_for_ack = true;
 }
@@ -124,8 +144,11 @@ void B_output(message)  /* need be completed only for extra credit */
 /* called when A's timer goes off */
 void A_timerinterrupt()
 {
-    printf("timeout!!, resending packet with acknum: %d and seqnum: %d\n", A_last_sent_packet.acknum, A_last_sent_packet.seqnum);
-    starttimer(A, 10);
+    if (!waiting_for_ack) {
+        printf("    A_timerinterrupt: Not expecing an ACK, ignore\n");
+    }
+    printf("    A_timerinterrupt:  timeout!!, resending packet with acknum: %d and seqnum: %d, data: %s\n", A_last_sent_packet.acknum, A_last_sent_packet.seqnum, A_last_sent_packet.payload);
+    starttimer(A, increment);
     tolayer3(A, A_last_sent_packet);
 }
 
@@ -141,22 +164,35 @@ void A_init()
 void A_input(packet)
   struct pkt packet;
 {
-    printf("expected seqnum (sender acknum): %d\n", sender_acknum);
-    printf("received seqnum: %d\n", packet.seqnum);
-    
+    printf("    A_input: expected seqnum (sender acknum): %d\n", sender_acknum);
+    printf("    A_input: received seqnum: %d\n", packet.seqnum);
+
+    int received_checksum = calculate_checksum(packet);
+    // for corruption
+    printf("    A_input: computed checksum: %d, packet checksum: %d\n", received_checksum, packet.checksum);
+    if (received_checksum != packet.checksum){
+        printf("    A_input: Packet is corrupted, dropping packet\n");
+        return;
+    }
+        
+    if (packet.acknum == -1) {
+        printf("    A_input: NAK Packet received, dropping packet\n");
+        return;
+    }
+
     if (packet.seqnum == sender_acknum) {
-        printf("packet received correctly\n");
-        printf("Received from B -- acknum: %d, seqnum: %d --\n", packet.acknum, packet.seqnum);
+        printf("    A_input: packet received correctly\n");
+        printf("    A_input: Received from B -- acknum: %d, seqnum: %d --\n", packet.acknum, packet.seqnum);
         sender_acknum = change_seqnum(packet.seqnum);
         sender_seqnum = packet.acknum;
 
         messages_received += 1;
-        printf("messages received: %d\n", messages_received);
+        printf("    A_input: messages received: %d\n", messages_received);
     }
     else {
-        printf("Duplicate ACK seen, acknowledged without sending to upper layer\n");
+        printf("    A_input: Duplicate ACK seen, acknowledged without sending to upper layer\n");
     }
-    
+
     waiting_for_ack = false;
     stoptimer(A);
 }
@@ -170,16 +206,29 @@ void B_input(packet)
     pkt ack_packet;
     receiver_checksum = 0;
 
+    int checksum = calculate_checksum(packet);
+    printf("    B_input: calc checksum: %d, packet checksum: %d\n", checksum, packet.checksum);
+    if (checksum != packet.checksum){
+        printf("    B_input: Received a corrupt packet from A, returning a NAK packet\n");
+
+        ack_packet.seqnum = -1; // -1 signifes NAK
+        ack_packet.acknum = -1;
+        ack_packet.checksum = ack_packet.acknum + ack_packet.seqnum;
+
+        tolayer3(B, ack_packet);
+        return;
+    }
+
     // if packet is a duplicate, send the ACK packet without sending the message to the upper layer
     if (compare_packets(packet, B_previously_received_packet)) {
-        printf("duplicate packet received, sending ack without sending to upper layer\n");
+        printf("    B_input: duplicate packet received, sending ack without sending to upper layer\n");
 
         receiver_seqnum = B_previously_received_packet.acknum;
         receiver_acknum = change_seqnum(B_previously_received_packet.seqnum);
     }
     else{
-        printf("Successfully received the packet\n");
-        printf("Received from A -- acknum: %d, seqnum: %d --\n", packet.acknum, packet.seqnum);
+        printf("    B_input: Successfully received the packet\n");
+        printf("    B_input: Received from A -- acknum: %d, seqnum: %d --\n", packet.acknum, packet.seqnum);
         tolayer5(B, packet.payload);
 
         receiver_acknum = change_seqnum(packet.seqnum);
@@ -188,14 +237,14 @@ void B_input(packet)
     }
     B_previously_received_packet = packet;
     receiver_checksum = receiver_acknum + receiver_seqnum;
-    
+
     ack_packet.checksum = receiver_checksum;
     ack_packet.acknum = receiver_acknum;
     ack_packet.seqnum = receiver_seqnum;
 
     tolayer3(B, ack_packet);
-    printf("ACK sent to sender A\n");
-    printf("Sent from B -- acknum: %d, seqnum: %d --\n", ack_packet.acknum, ack_packet.seqnum);
+    printf("    B_input: ACK sent to sender A\n");
+    printf("    B_input: Sent from B -- acknum: %d, seqnum: %d --\n", ack_packet.acknum, ack_packet.seqnum);
     receiver_seqnum = change_acknum(receiver_seqnum);
 }
 
@@ -254,7 +303,6 @@ void insertevent(struct event *p);
 int TRACE = 1;             /* for my debugging */
 int nsim = 0;              /* number of messages from 5 to 4 so far */
 int nsimmax = 0;           /* number of msgs to generate, then stop */
-float time = (float)0.000;
 float lossprob;            /* probability that a packet is dropped  */
 float corruptprob;         /* probability that one bit is packet is flipped */
 float lambda;              /* arrival rate of messages from layer 5 */
