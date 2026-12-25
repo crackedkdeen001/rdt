@@ -1,0 +1,665 @@
+-----  Stop and Wait Network Simulator Version 1.1 --------
+Enter the number of messages to simulate: 100
+Enter  packet loss probability [enter 0.0 for no loss]:0.2
+Enter packet corruption probability [0.0 for no corruption]:0.2
+Enter average time between messages from sender's layer5 [ > 0.0]:10
+Enter TRACE:2
+
+EVENT time: 18.705740,  type: 1, fromlayer5  entity: 0
+    A_output: Sending packet to the receiver
+    A_output: Sent from A -- acknum: 0, seqnum: 0 --
+    A_output: setting retransmitted packet to current packet
+
+EVENT time: 24.170835,  type: 2, fromlayer3  entity: 1
+    B_input: calc checksum: 1940, packet checksum: 1940
+    B_input: Successfully received the packet
+    B_input: Received from A -- acknum: 0, seqnum: 0 --
+          TOLAYER3: packet being corrupted
+    B_input: ACK sent to sender A
+    B_input: Sent from B -- acknum: 1, seqnum: 0 --
+
+EVENT time: 29.402449,  type: 2, fromlayer3  entity: 0
+    A_input: expected seqnum (sender acknum): 0
+    A_input: received seqnum: 999999
+    A_input: computed checksum: 1000000, packet checksum: 1
+    A_input: Packet is corrupted, dropping packet
+
+EVENT time: 35.124840,  type: 1, fromlayer5  entity: 0
+    A_output: ACK from previously sent message not received, discarding message...
+
+EVENT time: 37.680447,  type: 1, fromlayer5  entity: 0
+    A_output: ACK from previously sent message not received, discarding message...
+
+EVENT time: 39.948215,  type: 1, fromlayer5  entity: 0
+    A_output: ACK from previously sent message not received, discarding message...
+
+EVENT time: 48.662170,  type: 1, fromlayer5  entity: 0
+    A_output: ACK from previously sent message not received, discarding message...
+
+EVENT time: 48.705742,  type: 0, timerinterrupt   entity: 0
+    A_timerinterrupt:  timeout!!, resending packet with acknum: 0 and seqnum: 0, data: aaaaaaaaaaaaaaaaaaaa
+
+EVENT time: 50.004959,  type: 2, fromlayer3  entity: 1
+    B_input: calc checksum: 1940, packet checksum: 1940
+    B_input: duplicate packet received, sending ack without sending to upper layer
+          TOLAYER3: packet being lost
+    B_input: ACK sent to sender A
+    B_input: Sent from B -- acknum: 1, seqnum: 0 --
+
+EVENT time: 66.983368,  type: 1, fromlayer5  entity: 0
+    A_output: ACK from previously sent message not received, discarding message...
+
+EVENT time: 75.568710,  type: 1, fromlayer5  entity: 0
+    A_output: ACK from previously sent message not received, discarding message...
+
+EVENT time: 78.705742,  type: 0, timerinterrupt   entity: 0
+    A_timerinterrupt:  timeout!!, resending packet with acknum: 0 and seqnum: 0, data: aaaaaaaaaaaaaaaaaaaa
+
+EVENT time: 85.004158,  type: 2, fromlayer3  entity: 1
+    B_input: calc checksum: 1940, packet checksum: 1940
+    B_input: duplicate packet received, sending ack without sending to upper layer
+    B_input: ACK sent to sender A
+    B_input: Sent from B -- acknum: 1, seqnum: 0 --
+
+EVENT time: 91.033806,  type: 2, fromlayer3  entity: 0
+    A_input: expected seqnum (sender acknum): 0
+    A_input: received seqnum: 0
+    A_input: computed checksum: 1, packet checksum: 1
+    A_input: packet received correctly
+    A_input: Received from B -- acknum: 1, seqnum: 0 --
+    A_input: messages received: 1
+
+EVENT time: 94.298546,  type: 1, fromlayer5  entity: 0
+    A_output: Sending packet to the receiver
+    A_output: Sent from A -- acknum: 1, seqnum: 1 --
+    A_output: setting retransmitted packet to current packet
+          TOLAYER3: packet being corrupted
+
+EVENT time: 98.143524,  type: 1, fromlayer5  entity: 0
+    A_output: ACK from previously sent message not received, discarding message...
+
+EVENT time: 98.362152,  type: 2, fromlayer3  entity: 1
+    B_input: calc checksum: 2068, packet checksum: 2082
+    B_input: Received a corrupt packet from A, returning a NAK packet
+          TOLAYER3: packet being lost
+
+EVENT time: 108.314194,  type: 1, fromlayer5  entity: 0
+    A_output: ACK from previously sent message not received, discarding message...
+
+EVENT time: 110.095299,  type: 1, fromlayer5  entity: 0
+    A_output: ACK from previously sent message not received, discarding message...
+
+EVENT time: 124.298546,  type: 0, timerinterrupt   entity: 0
+    A_timerinterrupt:  timeout!!, resending packet with acknum: 1 and seqnum: 1, data: hhhhhhhhhhhhhhhhhhhh
+
+EVENT time: 128.457123,  type: 2, fromlayer3  entity: 1
+    B_input: calc checksum: 2082, packet checksum: 2082
+    B_input: Successfully received the packet
+    B_input: Received from A -- acknum: 1, seqnum: 1 --
+          TOLAYER3: packet being lost
+    B_input: ACK sent to sender A
+    B_input: Sent from B -- acknum: 0, seqnum: 1 --
+
+EVENT time: 129.732361,  type: 1, fromlayer5  entity: 0
+    A_output: ACK from previously sent message not received, discarding message...
+
+EVENT time: 139.377258,  type: 1, fromlayer5  entity: 0
+    A_output: ACK from previously sent message not received, discarding message...
+
+EVENT time: 150.128296,  type: 1, fromlayer5  entity: 0
+    A_output: ACK from previously sent message not received, discarding message...
+
+EVENT time: 153.751984,  type: 1, fromlayer5  entity: 0
+    A_output: ACK from previously sent message not received, discarding message...
+
+EVENT time: 154.298553,  type: 0, timerinterrupt   entity: 0
+    A_timerinterrupt:  timeout!!, resending packet with acknum: 1 and seqnum: 1, data: hhhhhhhhhhhhhhhhhhhh
+
+EVENT time: 156.173752,  type: 2, fromlayer3  entity: 1
+    B_input: calc checksum: 2082, packet checksum: 2082
+    B_input: duplicate packet received, sending ack without sending to upper layer
+          TOLAYER3: packet being lost
+    B_input: ACK sent to sender A
+    B_input: Sent from B -- acknum: 0, seqnum: 1 --
+
+EVENT time: 165.664658,  type: 1, fromlayer5  entity: 0
+    A_output: ACK from previously sent message not received, discarding message...
+
+EVENT time: 176.432831,  type: 1, fromlayer5  entity: 0
+    A_output: ACK from previously sent message not received, discarding message...
+
+EVENT time: 177.113693,  type: 1, fromlayer5  entity: 0
+    A_output: ACK from previously sent message not received, discarding message...
+
+EVENT time: 184.298553,  type: 0, timerinterrupt   entity: 0
+    A_timerinterrupt:  timeout!!, resending packet with acknum: 1 and seqnum: 1, data: hhhhhhhhhhhhhhhhhhhh
+          TOLAYER3: packet being corrupted
+
+EVENT time: 185.828964,  type: 1, fromlayer5  entity: 0
+    A_output: ACK from previously sent message not received, discarding message...
+
+EVENT time: 189.877167,  type: 2, fromlayer3  entity: 1
+    B_input: calc checksum: 2068, packet checksum: 2082
+    B_input: Received a corrupt packet from A, returning a NAK packet
+          TOLAYER3: packet being corrupted
+
+EVENT time: 191.632843,  type: 2, fromlayer3  entity: 0
+    A_input: expected seqnum (sender acknum): 1
+    A_input: received seqnum: -1
+    A_input: computed checksum: 88, packet checksum: -2
+    A_input: Packet is corrupted, dropping packet
+
+EVENT time: 203.120651,  type: 1, fromlayer5  entity: 0
+    A_output: ACK from previously sent message not received, discarding message...
+
+EVENT time: 211.607941,  type: 1, fromlayer5  entity: 0
+    A_output: ACK from previously sent message not received, discarding message...
+
+EVENT time: 214.298553,  type: 0, timerinterrupt   entity: 0
+    A_timerinterrupt:  timeout!!, resending packet with acknum: 1 and seqnum: 1, data: hhhhhhhhhhhhhhhhhhhh
+
+EVENT time: 215.780914,  type: 1, fromlayer5  entity: 0
+    A_output: ACK from previously sent message not received, discarding message...
+
+EVENT time: 223.694641,  type: 2, fromlayer3  entity: 1
+    B_input: calc checksum: 2082, packet checksum: 2082
+    B_input: duplicate packet received, sending ack without sending to upper layer
+          TOLAYER3: packet being corrupted
+    B_input: ACK sent to sender A
+    B_input: Sent from B -- acknum: 0, seqnum: 1 --
+
+EVENT time: 229.378418,  type: 1, fromlayer5  entity: 0
+    A_output: ACK from previously sent message not received, discarding message...
+
+EVENT time: 232.605423,  type: 2, fromlayer3  entity: 0
+    A_input: expected seqnum (sender acknum): 1
+    A_input: received seqnum: 1
+    A_input: computed checksum: 91, packet checksum: 1
+    A_input: Packet is corrupted, dropping packet
+
+EVENT time: 244.298553,  type: 0, timerinterrupt   entity: 0
+    A_timerinterrupt:  timeout!!, resending packet with acknum: 1 and seqnum: 1, data: hhhhhhhhhhhhhhhhhhhh
+          TOLAYER3: packet being corrupted
+
+EVENT time: 246.571121,  type: 2, fromlayer3  entity: 1
+    B_input: calc checksum: 2068, packet checksum: 2082
+    B_input: Received a corrupt packet from A, returning a NAK packet
+          TOLAYER3: packet being lost
+
+EVENT time: 248.026001,  type: 1, fromlayer5  entity: 0
+    A_output: ACK from previously sent message not received, discarding message...
+
+EVENT time: 252.242142,  type: 1, fromlayer5  entity: 0
+    A_output: ACK from previously sent message not received, discarding message...
+
+EVENT time: 254.034012,  type: 1, fromlayer5  entity: 0
+    A_output: ACK from previously sent message not received, discarding message...
+
+EVENT time: 256.456879,  type: 1, fromlayer5  entity: 0
+    A_output: ACK from previously sent message not received, discarding message...
+
+EVENT time: 271.441193,  type: 1, fromlayer5  entity: 0
+    A_output: ACK from previously sent message not received, discarding message...
+
+EVENT time: 273.913910,  type: 1, fromlayer5  entity: 0
+    A_output: ACK from previously sent message not received, discarding message...
+
+EVENT time: 274.298553,  type: 0, timerinterrupt   entity: 0
+    A_timerinterrupt:  timeout!!, resending packet with acknum: 1 and seqnum: 1, data: hhhhhhhhhhhhhhhhhhhh
+
+EVENT time: 280.989899,  type: 2, fromlayer3  entity: 1
+    B_input: calc checksum: 2082, packet checksum: 2082
+    B_input: duplicate packet received, sending ack without sending to upper layer
+          TOLAYER3: packet being corrupted
+    B_input: ACK sent to sender A
+    B_input: Sent from B -- acknum: 0, seqnum: 1 --
+
+EVENT time: 285.052032,  type: 1, fromlayer5  entity: 0
+    A_output: ACK from previously sent message not received, discarding message...
+
+EVENT time: 286.462494,  type: 2, fromlayer3  entity: 0
+    A_input: expected seqnum (sender acknum): 1
+    A_input: received seqnum: 1
+    A_input: computed checksum: 91, packet checksum: 1
+    A_input: Packet is corrupted, dropping packet
+
+EVENT time: 296.127808,  type: 1, fromlayer5  entity: 0
+    A_output: ACK from previously sent message not received, discarding message...
+
+EVENT time: 304.298553,  type: 0, timerinterrupt   entity: 0
+    A_timerinterrupt:  timeout!!, resending packet with acknum: 1 and seqnum: 1, data: hhhhhhhhhhhhhhhhhhhh
+          TOLAYER3: packet being corrupted
+
+EVENT time: 305.876373,  type: 1, fromlayer5  entity: 0
+    A_output: ACK from previously sent message not received, discarding message...
+
+EVENT time: 307.040161,  type: 1, fromlayer5  entity: 0
+    A_output: ACK from previously sent message not received, discarding message...
+
+EVENT time: 312.160492,  type: 2, fromlayer3  entity: 1
+    B_input: calc checksum: 1002080, packet checksum: 2082
+    B_input: Received a corrupt packet from A, returning a NAK packet
+
+EVENT time: 321.594971,  type: 2, fromlayer3  entity: 0
+    A_input: expected seqnum (sender acknum): 1
+    A_input: received seqnum: -1
+    A_input: computed checksum: -2, packet checksum: -2
+    A_input: NAK Packet received, dropping packet
+
+EVENT time: 322.202637,  type: 1, fromlayer5  entity: 0
+    A_output: ACK from previously sent message not received, discarding message...
+
+EVENT time: 329.741425,  type: 1, fromlayer5  entity: 0
+    A_output: ACK from previously sent message not received, discarding message...
+
+EVENT time: 334.298553,  type: 0, timerinterrupt   entity: 0
+    A_timerinterrupt:  timeout!!, resending packet with acknum: 1 and seqnum: 1, data: hhhhhhhhhhhhhhhhhhhh
+
+EVENT time: 339.963593,  type: 2, fromlayer3  entity: 1
+    B_input: calc checksum: 2082, packet checksum: 2082
+    B_input: duplicate packet received, sending ack without sending to upper layer
+          TOLAYER3: packet being corrupted
+    B_input: ACK sent to sender A
+    B_input: Sent from B -- acknum: 0, seqnum: 1 --
+
+EVENT time: 346.660431,  type: 2, fromlayer3  entity: 0
+    A_input: expected seqnum (sender acknum): 1
+    A_input: received seqnum: 1
+    A_input: computed checksum: 91, packet checksum: 1
+    A_input: Packet is corrupted, dropping packet
+
+EVENT time: 347.132324,  type: 1, fromlayer5  entity: 0
+    A_output: ACK from previously sent message not received, discarding message...
+
+EVENT time: 362.214844,  type: 1, fromlayer5  entity: 0
+    A_output: ACK from previously sent message not received, discarding message...
+
+EVENT time: 364.298553,  type: 0, timerinterrupt   entity: 0
+    A_timerinterrupt:  timeout!!, resending packet with acknum: 1 and seqnum: 1, data: hhhhhhhhhhhhhhhhhhhh
+          TOLAYER3: packet being corrupted
+
+EVENT time: 368.097839,  type: 2, fromlayer3  entity: 1
+    B_input: calc checksum: 2068, packet checksum: 2082
+    B_input: Received a corrupt packet from A, returning a NAK packet
+
+EVENT time: 374.357117,  type: 2, fromlayer3  entity: 0
+    A_input: expected seqnum (sender acknum): 1
+    A_input: received seqnum: -1
+    A_input: computed checksum: -2, packet checksum: -2
+    A_input: NAK Packet received, dropping packet
+
+EVENT time: 381.077454,  type: 1, fromlayer5  entity: 0
+    A_output: ACK from previously sent message not received, discarding message...
+
+EVENT time: 382.219910,  type: 1, fromlayer5  entity: 0
+    A_output: ACK from previously sent message not received, discarding message...
+
+EVENT time: 383.928802,  type: 1, fromlayer5  entity: 0
+    A_output: ACK from previously sent message not received, discarding message...
+
+EVENT time: 390.070435,  type: 1, fromlayer5  entity: 0
+    A_output: ACK from previously sent message not received, discarding message...
+
+EVENT time: 394.298553,  type: 0, timerinterrupt   entity: 0
+    A_timerinterrupt:  timeout!!, resending packet with acknum: 1 and seqnum: 1, data: hhhhhhhhhhhhhhhhhhhh
+          TOLAYER3: packet being lost
+
+EVENT time: 400.961456,  type: 1, fromlayer5  entity: 0
+    A_output: ACK from previously sent message not received, discarding message...
+
+EVENT time: 402.351837,  type: 1, fromlayer5  entity: 0
+    A_output: ACK from previously sent message not received, discarding message...
+
+EVENT time: 414.807831,  type: 1, fromlayer5  entity: 0
+    A_output: ACK from previously sent message not received, discarding message...
+
+EVENT time: 424.298553,  type: 0, timerinterrupt   entity: 0
+    A_timerinterrupt:  timeout!!, resending packet with acknum: 1 and seqnum: 1, data: hhhhhhhhhhhhhhhhhhhh
+          TOLAYER3: packet being lost
+
+EVENT time: 432.192535,  type: 1, fromlayer5  entity: 0
+    A_output: ACK from previously sent message not received, discarding message...
+
+EVENT time: 439.811005,  type: 1, fromlayer5  entity: 0
+    A_output: ACK from previously sent message not received, discarding message...
+
+EVENT time: 452.657623,  type: 1, fromlayer5  entity: 0
+    A_output: ACK from previously sent message not received, discarding message...
+
+EVENT time: 453.955109,  type: 1, fromlayer5  entity: 0
+    A_output: ACK from previously sent message not received, discarding message...
+
+EVENT time: 454.298553,  type: 0, timerinterrupt   entity: 0
+    A_timerinterrupt:  timeout!!, resending packet with acknum: 1 and seqnum: 1, data: hhhhhhhhhhhhhhhhhhhh
+          TOLAYER3: packet being lost
+
+EVENT time: 457.352631,  type: 1, fromlayer5  entity: 0
+    A_output: ACK from previously sent message not received, discarding message...
+
+EVENT time: 476.041016,  type: 1, fromlayer5  entity: 0
+    A_output: ACK from previously sent message not received, discarding message...
+
+EVENT time: 484.298553,  type: 0, timerinterrupt   entity: 0
+    A_timerinterrupt:  timeout!!, resending packet with acknum: 1 and seqnum: 1, data: hhhhhhhhhhhhhhhhhhhh
+
+EVENT time: 485.479065,  type: 1, fromlayer5  entity: 0
+    A_output: ACK from previously sent message not received, discarding message...
+
+EVENT time: 488.890869,  type: 1, fromlayer5  entity: 0
+    A_output: ACK from previously sent message not received, discarding message...
+
+EVENT time: 491.119720,  type: 1, fromlayer5  entity: 0
+    A_output: ACK from previously sent message not received, discarding message...
+
+EVENT time: 493.556305,  type: 2, fromlayer3  entity: 1
+    B_input: calc checksum: 2082, packet checksum: 2082
+    B_input: duplicate packet received, sending ack without sending to upper layer
+          TOLAYER3: packet being corrupted
+    B_input: ACK sent to sender A
+    B_input: Sent from B -- acknum: 0, seqnum: 1 --
+
+EVENT time: 495.047485,  type: 2, fromlayer3  entity: 0
+    A_input: expected seqnum (sender acknum): 1
+    A_input: received seqnum: 1
+    A_input: computed checksum: 91, packet checksum: 1
+    A_input: Packet is corrupted, dropping packet
+
+EVENT time: 498.779053,  type: 1, fromlayer5  entity: 0
+    A_output: ACK from previously sent message not received, discarding message...
+
+EVENT time: 503.215454,  type: 1, fromlayer5  entity: 0
+    A_output: ACK from previously sent message not received, discarding message...
+
+EVENT time: 508.480804,  type: 1, fromlayer5  entity: 0
+    A_output: ACK from previously sent message not received, discarding message...
+
+EVENT time: 511.044037,  type: 1, fromlayer5  entity: 0
+    A_output: ACK from previously sent message not received, discarding message...
+
+EVENT time: 514.298584,  type: 0, timerinterrupt   entity: 0
+    A_timerinterrupt:  timeout!!, resending packet with acknum: 1 and seqnum: 1, data: hhhhhhhhhhhhhhhhhhhh
+          TOLAYER3: packet being lost
+
+EVENT time: 527.167725,  type: 1, fromlayer5  entity: 0
+    A_output: ACK from previously sent message not received, discarding message...
+
+EVENT time: 530.873413,  type: 1, fromlayer5  entity: 0
+    A_output: ACK from previously sent message not received, discarding message...
+
+EVENT time: 544.298584,  type: 0, timerinterrupt   entity: 0
+    A_timerinterrupt:  timeout!!, resending packet with acknum: 1 and seqnum: 1, data: hhhhhhhhhhhhhhhhhhhh
+
+EVENT time: 548.705994,  type: 1, fromlayer5  entity: 0
+    A_output: ACK from previously sent message not received, discarding message...
+
+EVENT time: 551.867126,  type: 2, fromlayer3  entity: 1
+    B_input: calc checksum: 2082, packet checksum: 2082
+    B_input: duplicate packet received, sending ack without sending to upper layer
+    B_input: ACK sent to sender A
+    B_input: Sent from B -- acknum: 0, seqnum: 1 --
+
+EVENT time: 556.569214,  type: 1, fromlayer5  entity: 0
+    A_output: ACK from previously sent message not received, discarding message...
+
+EVENT time: 559.812927,  type: 2, fromlayer3  entity: 0
+    A_input: expected seqnum (sender acknum): 1
+    A_input: received seqnum: 1
+    A_input: computed checksum: 1, packet checksum: 1
+    A_input: packet received correctly
+    A_input: Received from B -- acknum: 0, seqnum: 1 --
+    A_input: messages received: 2
+
+EVENT time: 571.240356,  type: 1, fromlayer5  entity: 0
+    A_output: Sending packet to the receiver
+    A_output: Sent from A -- acknum: 0, seqnum: 0 --
+    A_output: setting retransmitted packet to current packet
+
+EVENT time: 579.522156,  type: 1, fromlayer5  entity: 0
+    A_output: ACK from previously sent message not received, discarding message...
+
+EVENT time: 580.371277,  type: 2, fromlayer3  entity: 1
+    B_input: calc checksum: 2120, packet checksum: 2120
+    B_input: Successfully received the packet
+    B_input: Received from A -- acknum: 0, seqnum: 0 --
+    B_input: ACK sent to sender A
+    B_input: Sent from B -- acknum: 1, seqnum: 0 --
+
+EVENT time: 589.925415,  type: 1, fromlayer5  entity: 0
+    A_output: ACK from previously sent message not received, discarding message...
+
+EVENT time: 590.109985,  type: 2, fromlayer3  entity: 0
+    A_input: expected seqnum (sender acknum): 0
+    A_input: received seqnum: 0
+    A_input: computed checksum: 1, packet checksum: 1
+    A_input: packet received correctly
+    A_input: Received from B -- acknum: 1, seqnum: 0 --
+    A_input: messages received: 3
+
+EVENT time: 595.084900,  type: 1, fromlayer5  entity: 0
+    A_output: Sending packet to the receiver
+    A_output: Sent from A -- acknum: 1, seqnum: 1 --
+    A_output: setting retransmitted packet to current packet
+          TOLAYER3: packet being corrupted
+
+EVENT time: 597.916077,  type: 1, fromlayer5  entity: 0
+    A_output: ACK from previously sent message not received, discarding message...
+
+EVENT time: 601.853333,  type: 2, fromlayer3  entity: 1
+    B_input: calc checksum: 2163, packet checksum: 2182
+    B_input: Received a corrupt packet from A, returning a NAK packet
+
+EVENT time: 610.283081,  type: 2, fromlayer3  entity: 0
+    A_input: expected seqnum (sender acknum): 1
+    A_input: received seqnum: -1
+    A_input: computed checksum: -2, packet checksum: -2
+    A_input: NAK Packet received, dropping packet
+
+EVENT time: 610.873474,  type: 1, fromlayer5  entity: 0
+    A_output: ACK from previously sent message not received, discarding message...
+
+EVENT time: 619.477173,  type: 1, fromlayer5  entity: 0
+    A_output: ACK from previously sent message not received, discarding message...
+
+EVENT time: 625.084900,  type: 0, timerinterrupt   entity: 0
+    A_timerinterrupt:  timeout!!, resending packet with acknum: 1 and seqnum: 1, data: mmmmmmmmmmmmmmmmmmmm
+
+EVENT time: 631.624146,  type: 2, fromlayer3  entity: 1
+    B_input: calc checksum: 2182, packet checksum: 2182
+    B_input: Successfully received the packet
+    B_input: Received from A -- acknum: 1, seqnum: 1 --
+    B_input: ACK sent to sender A
+    B_input: Sent from B -- acknum: 0, seqnum: 1 --
+
+EVENT time: 632.111389,  type: 1, fromlayer5  entity: 0
+    A_output: ACK from previously sent message not received, discarding message...
+
+EVENT time: 635.731873,  type: 2, fromlayer3  entity: 0
+    A_input: expected seqnum (sender acknum): 1
+    A_input: received seqnum: 1
+    A_input: computed checksum: 1, packet checksum: 1
+    A_input: packet received correctly
+    A_input: Received from B -- acknum: 0, seqnum: 1 --
+    A_input: messages received: 4
+
+EVENT time: 645.001343,  type: 1, fromlayer5  entity: 0
+    A_output: Sending packet to the receiver
+    A_output: Sent from A -- acknum: 0, seqnum: 0 --
+    A_output: setting retransmitted packet to current packet
+          TOLAYER3: packet being lost
+
+EVENT time: 658.960144,  type: 1, fromlayer5  entity: 0
+    A_output: ACK from previously sent message not received, discarding message...
+
+EVENT time: 662.267456,  type: 1, fromlayer5  entity: 0
+    A_output: ACK from previously sent message not received, discarding message...
+
+EVENT time: 670.897400,  type: 1, fromlayer5  entity: 0
+    A_output: ACK from previously sent message not received, discarding message...
+
+EVENT time: 675.001343,  type: 0, timerinterrupt   entity: 0
+    A_timerinterrupt:  timeout!!, resending packet with acknum: 0 and seqnum: 0, data: rrrrrrrrrrrrrrrrrrrr
+          TOLAYER3: packet being corrupted
+
+EVENT time: 679.015686,  type: 2, fromlayer3  entity: 1
+    B_input: calc checksum: 2256, packet checksum: 2280
+    B_input: Received a corrupt packet from A, returning a NAK packet
+
+EVENT time: 680.160034,  type: 2, fromlayer3  entity: 0
+    A_input: expected seqnum (sender acknum): 0
+    A_input: received seqnum: -1
+    A_input: computed checksum: -2, packet checksum: -2
+    A_input: NAK Packet received, dropping packet
+
+EVENT time: 683.131592,  type: 1, fromlayer5  entity: 0
+    A_output: ACK from previously sent message not received, discarding message...
+
+EVENT time: 702.496338,  type: 1, fromlayer5  entity: 0
+    A_output: ACK from previously sent message not received, discarding message...
+
+EVENT time: 705.001343,  type: 0, timerinterrupt   entity: 0
+    A_timerinterrupt:  timeout!!, resending packet with acknum: 0 and seqnum: 0, data: rrrrrrrrrrrrrrrrrrrr
+
+EVENT time: 705.648254,  type: 1, fromlayer5  entity: 0
+    A_output: ACK from previously sent message not received, discarding message...
+
+EVENT time: 711.483948,  type: 2, fromlayer3  entity: 1
+    B_input: calc checksum: 2280, packet checksum: 2280
+    B_input: Successfully received the packet
+    B_input: Received from A -- acknum: 0, seqnum: 0 --
+    B_input: ACK sent to sender A
+    B_input: Sent from B -- acknum: 1, seqnum: 0 --
+
+EVENT time: 717.216980,  type: 2, fromlayer3  entity: 0
+    A_input: expected seqnum (sender acknum): 0
+    A_input: received seqnum: 0
+    A_input: computed checksum: 1, packet checksum: 1
+    A_input: packet received correctly
+    A_input: Received from B -- acknum: 1, seqnum: 0 --
+    A_input: messages received: 5
+
+EVENT time: 722.884216,  type: 1, fromlayer5  entity: 0
+    A_output: Sending packet to the receiver
+    A_output: Sent from A -- acknum: 1, seqnum: 1 --
+    A_output: setting retransmitted packet to current packet
+          TOLAYER3: packet being corrupted
+
+EVENT time: 726.247925,  type: 1, fromlayer5  entity: 0
+    A_output: ACK from previously sent message not received, discarding message...
+
+EVENT time: 726.755554,  type: 2, fromlayer3  entity: 1
+    B_input: calc checksum: 2391, packet checksum: 2422
+    B_input: Received a corrupt packet from A, returning a NAK packet
+
+EVENT time: 736.007263,  type: 2, fromlayer3  entity: 0
+    A_input: expected seqnum (sender acknum): 1
+    A_input: received seqnum: -1
+    A_input: computed checksum: -2, packet checksum: -2
+    A_input: NAK Packet received, dropping packet
+
+EVENT time: 743.095520,  type: 1, fromlayer5  entity: 0
+    A_output: ACK from previously sent message not received, discarding message...
+
+EVENT time: 752.884216,  type: 0, timerinterrupt   entity: 0
+    A_timerinterrupt:  timeout!!, resending packet with acknum: 1 and seqnum: 1, data: yyyyyyyyyyyyyyyyyyyy
+          TOLAYER3: packet being corrupted
+
+EVENT time: 758.076965,  type: 2, fromlayer3  entity: 1
+    B_input: calc checksum: 2391, packet checksum: 2422
+    B_input: Received a corrupt packet from A, returning a NAK packet
+          TOLAYER3: packet being lost
+
+EVENT time: 762.929810,  type: 1, fromlayer5  entity: 0
+    A_output: ACK from previously sent message not received, discarding message...
+
+EVENT time: 781.093567,  type: 1, fromlayer5  entity: 0
+    A_output: ACK from previously sent message not received, discarding message...
+
+EVENT time: 782.884216,  type: 0, timerinterrupt   entity: 0
+    A_timerinterrupt:  timeout!!, resending packet with acknum: 1 and seqnum: 1, data: yyyyyyyyyyyyyyyyyyyy
+          TOLAYER3: packet being lost
+
+EVENT time: 788.718018,  type: 1, fromlayer5  entity: 0
+    A_output: ACK from previously sent message not received, discarding message...
+
+EVENT time: 792.307190,  type: 1, fromlayer5  entity: 0
+    A_output: ACK from previously sent message not received, discarding message...
+
+EVENT time: 794.136902,  type: 1, fromlayer5  entity: 0
+    A_output: ACK from previously sent message not received, discarding message...
+
+EVENT time: 796.910461,  type: 1, fromlayer5  entity: 0
+    A_output: ACK from previously sent message not received, discarding message...
+
+EVENT time: 812.884216,  type: 0, timerinterrupt   entity: 0
+    A_timerinterrupt:  timeout!!, resending packet with acknum: 1 and seqnum: 1, data: yyyyyyyyyyyyyyyyyyyy
+          TOLAYER3: packet being lost
+
+EVENT time: 814.678833,  type: 1, fromlayer5  entity: 0
+    A_output: ACK from previously sent message not received, discarding message...
+
+EVENT time: 820.604309,  type: 1, fromlayer5  entity: 0
+    A_output: ACK from previously sent message not received, discarding message...
+
+EVENT time: 823.534546,  type: 1, fromlayer5  entity: 0
+    A_output: ACK from previously sent message not received, discarding message...
+
+EVENT time: 836.912537,  type: 1, fromlayer5  entity: 0
+    A_output: ACK from previously sent message not received, discarding message...
+
+EVENT time: 842.884216,  type: 0, timerinterrupt   entity: 0
+    A_timerinterrupt:  timeout!!, resending packet with acknum: 1 and seqnum: 1, data: yyyyyyyyyyyyyyyyyyyy
+          TOLAYER3: packet being lost
+
+EVENT time: 847.315430,  type: 1, fromlayer5  entity: 0
+    A_output: ACK from previously sent message not received, discarding message...
+
+EVENT time: 865.834412,  type: 1, fromlayer5  entity: 0
+    A_output: ACK from previously sent message not received, discarding message...
+
+EVENT time: 866.755188,  type: 1, fromlayer5  entity: 0
+    A_output: ACK from previously sent message not received, discarding message...
+
+EVENT time: 872.884216,  type: 0, timerinterrupt   entity: 0
+    A_timerinterrupt:  timeout!!, resending packet with acknum: 1 and seqnum: 1, data: yyyyyyyyyyyyyyyyyyyy
+          TOLAYER3: packet being lost
+
+EVENT time: 880.667969,  type: 1, fromlayer5  entity: 0
+    A_output: ACK from previously sent message not received, discarding message...
+
+EVENT time: 880.710388,  type: 1, fromlayer5  entity: 0
+    A_output: ACK from previously sent message not received, discarding message...
+
+EVENT time: 881.003906,  type: 1, fromlayer5  entity: 0
+    A_output: ACK from previously sent message not received, discarding message...
+
+EVENT time: 884.804199,  type: 1, fromlayer5  entity: 0
+    A_output: ACK from previously sent message not received, discarding message...
+
+EVENT time: 896.277649,  type: 1, fromlayer5  entity: 0
+    A_output: ACK from previously sent message not received, discarding message...
+
+EVENT time: 902.884216,  type: 0, timerinterrupt   entity: 0
+    A_timerinterrupt:  timeout!!, resending packet with acknum: 1 and seqnum: 1, data: yyyyyyyyyyyyyyyyyyyy
+          TOLAYER3: packet being corrupted
+
+EVENT time: 908.298950,  type: 2, fromlayer3  entity: 1
+    B_input: calc checksum: 2391, packet checksum: 2422
+    B_input: Received a corrupt packet from A, returning a NAK packet
+          TOLAYER3: packet being lost
+
+EVENT time: 913.418762,  type: 1, fromlayer5  entity: 0
+    A_output: ACK from previously sent message not received, discarding message...
+
+EVENT time: 925.242004,  type: 1, fromlayer5  entity: 0
+    A_output: ACK from previously sent message not received, discarding message...
+
+EVENT time: 932.884216,  type: 0, timerinterrupt   entity: 0
+    A_timerinterrupt:  timeout!!, resending packet with acknum: 1 and seqnum: 1, data: yyyyyyyyyyyyyyyyyyyy
+          TOLAYER3: packet being lost
+
+EVENT time: 938.962585,  type: 1, fromlayer5  entity: 0
+    A_output: ACK from previously sent message not received, discarding message...
+
+EVENT time: 952.337280,  type: 1, fromlayer5  entity: 0
+ Simulator terminated at time 952.337280
+ after sending 100 msgs from layer5                         [13;1H[38;2;255;255;255m[48;2;8;8;8m                                                                                                          [14;1H[38;2;255;255;255m[48;2;8;8;8m                                                                                                          [15;1H[38;2;255;255;255m[48;2;8;8;8m                                                                                                          [16;1H[38;2;255;255;255m[48;2;8;8;8m                                                                                                          [0m]22;default\[?2026l]0;OpenCode]0;]7501;state=clear\[?25h[0m]22;\[>4;0m[?1003l[?1002l[?1000l[?1006l[?2004l[?1004l[?1049l[?2031l[?2027l]0;]12;default]112[0 q[?25h[?25h
